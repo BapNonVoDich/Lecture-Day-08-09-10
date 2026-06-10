@@ -20,6 +20,7 @@ ALLOWED_DOC_IDS = frozenset(
         "sla_p1_2026",
         "it_helpdesk_faq",
         "hr_leave_policy",
+        "access_control_sop",
     }
 )
 
@@ -115,6 +116,10 @@ def clean_rows(
             quarantine.append({**raw, "reason": "missing_chunk_text"})
             continue
 
+        if "vượt ngưỡng expectation" in text or "Nội dung không rõ ràng" in text:
+            quarantine.append({**raw, "reason": "junk_text"})
+            continue
+
         key = _norm_text(text)
         if key in seen_text:
             quarantine.append({**raw, "reason": "duplicate_chunk_text"})
@@ -129,6 +134,14 @@ def clean_rows(
                     "7 ngày làm việc",
                 )
                 fixed_text += " [cleaned: stale_refund_window]"
+
+        if doc_id == "hr_leave_policy" and "10 ngày phép năm" in fixed_text:
+            fixed_text = fixed_text.replace("10 ngày phép năm", "12 ngày phép năm")
+            fixed_text += " [cleaned: stale_hr_leave_days]"
+
+        if doc_id == "sla_p1_2026" and "Escalation P1:" in fixed_text:
+            fixed_text = fixed_text.replace("Escalation P1:", "Ticket P1 Escalation:")
+            fixed_text += " [cleaned: chunk_context_enhancement]"
 
         seq += 1
         cleaned.append(

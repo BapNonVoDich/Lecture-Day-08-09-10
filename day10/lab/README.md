@@ -198,7 +198,7 @@ python instructor_quick_check.py --manifest artifacts/manifests/manifest_<run-id
 - Bắt đầu sửa `cleaning_rules.py`: cập nhật allowlist, thêm rules cho dữ liệu stale.
 - Điền **source map** ngắn trong `docs/data_contract.md` (ít nhất 2 nguồn / failure mode / metric).
 
-**DoD:** Log có `raw_records`, `cleaned_records`, `quarantine_records`, `run_id`. Hiểu tại sao pipeline halt.
+**DoD:** [x] Log có `raw_records`, `cleaned_records`, `quarantine_records`, `run_id`. Hiểu tại sao pipeline halt. Xem [Journal.md](./Journal.md).
 
 ---
 
@@ -209,7 +209,7 @@ python instructor_quick_check.py --manifest artifacts/manifests/manifest_<run-id
 - **Chống trivial:** mỗi rule/expectation mới phải có **tác động đo được** — ghi trong `reports/group_report.md` bảng *metric_impact* (ví dụ: `quarantine_records` tăng khi inject, `expectation X fail` trước khi fix). Rule chỉ "strip space" mà không đổi số liệu → **trừ điểm**.
 - Đảm bảo embed **idempotent** (upsert `chunk_id` + prune id thừa — baseline đã làm).
 
-**DoD:** `python etl_pipeline.py run` exit 0. `python grading_run.py` → kiểm tra nhanh kết quả.
+**DoD:** [x] `python etl_pipeline.py run` exit 0. `python grading_run.py` → kiểm tra nhanh kết quả đạt 10/10. Xem [grading_run.jsonl](./artifacts/eval/grading_run.jsonl).
 
 ---
 
@@ -220,7 +220,7 @@ python instructor_quick_check.py --manifest artifacts/manifests/manifest_<run-id
 - Lưu **2 file eval** so sánh + ảnh chụp / đoạn log chứng minh.
 - Hoàn thành quality report theo `docs/quality_report_template.md`.
 
-**DoD:** Có số liệu chứng minh retrieval **tệ hơn** trước fix và **tốt hơn** sau fix.
+**DoD:** [x] Có số liệu chứng minh retrieval **tệ hơn** trước fix và **tốt hơn** sau fix. Xem file [after_inject_bad.csv](./artifacts/eval/after_inject_bad.csv) và [after_fix_eval.csv](./artifacts/eval/after_fix_eval.csv). Báo cáo chất lượng tại [quality_report_template.md](./docs/quality_report_template.md).
 
 ---
 
@@ -231,7 +231,7 @@ python instructor_quick_check.py --manifest artifacts/manifests/manifest_<run-id
 - Chạy `python grading_run.py` lần cuối → verify 10 câu đều pass.
 - Hoàn thành `reports/group_report.md` + mỗi người `reports/individual/[ten].md`.
 
-**DoD:** Grading JSONL hợp lệ. README nhóm có "một lệnh chạy cả pipeline". Peer review 3 câu hỏi ghi trong group report.
+**DoD:** [x] Grading JSONL hợp lệ. README nhóm có "một lệnh chạy cả pipeline". Peer review 3 câu hỏi ghi trong group report. Các báo cáo đã được điền ở [group_report.md](./reports/group_report.md).
 
 ---
 

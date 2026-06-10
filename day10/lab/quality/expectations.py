@@ -112,5 +112,37 @@ def run_expectations(cleaned_rows: List[Dict[str, Any]]) -> Tuple[List[Expectati
         )
     )
 
+    # E7: không còn chunk nào chứa junk text "vượt ngưỡng expectation" hoặc "Nội dung không rõ ràng"
+    junk_chunks = [
+        r
+        for r in cleaned_rows
+        if "vượt ngưỡng expectation" in (r.get("chunk_text") or "") or "Nội dung không rõ ràng" in (r.get("chunk_text") or "")
+    ]
+    ok7 = len(junk_chunks) == 0
+    results.append(
+        ExpectationResult(
+            "no_junk_text",
+            ok7,
+            "halt",
+            f"junk_chunks={len(junk_chunks)}",
+        )
+    )
+
+    # E8: Phải có ít nhất 1 chunk từ access_control_sop để trả lời grading question
+    acs_chunks = [
+        r
+        for r in cleaned_rows
+        if r.get("doc_id") == "access_control_sop"
+    ]
+    ok8 = len(acs_chunks) > 0
+    results.append(
+        ExpectationResult(
+            "access_control_sop_present",
+            ok8,
+            "halt",
+            f"access_control_sop_count={len(acs_chunks)}",
+        )
+    )
+
     halt = any(not r.passed and r.severity == "halt" for r in results)
     return results, halt

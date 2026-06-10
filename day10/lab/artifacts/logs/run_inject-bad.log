@@ -1,0 +1,34 @@
+run_id=inject-bad
+raw_records=247
+cleaned_records=46
+quarantine_records=201
+cleaned_csv=artifacts\cleaned\cleaned_inject-bad.csv
+quarantine_csv=artifacts\quarantine\quarantine_inject-bad.csv
+expectation[min_one_row] OK (halt) :: cleaned_rows=46
+expectation[no_empty_doc_id] OK (halt) :: empty_doc_id_count=0
+expectation[refund_no_stale_14d_window] FAIL (halt) :: violations=3
+expectation[chunk_min_length_8] OK (warn) :: short_chunks=0
+expectation[effective_date_iso_yyyy_mm_dd] OK (halt) :: non_iso_rows=0
+expectation[hr_leave_no_stale_10d_annual] OK (halt) :: violations=0
+expectation[no_junk_text] OK (halt) :: junk_chunks=0
+expectation[access_control_sop_present] OK (halt) :: access_control_sop_count=6
+run_id=inject-bad
+raw_records=247
+cleaned_records=46
+quarantine_records=201
+cleaned_csv=artifacts\cleaned\cleaned_inject-bad.csv
+quarantine_csv=artifacts\quarantine\quarantine_inject-bad.csv
+expectation[min_one_row] OK (halt) :: cleaned_rows=46
+expectation[no_empty_doc_id] OK (halt) :: empty_doc_id_count=0
+expectation[refund_no_stale_14d_window] FAIL (halt) :: violations=3
+expectation[chunk_min_length_8] OK (warn) :: short_chunks=0
+expectation[effective_date_iso_yyyy_mm_dd] OK (halt) :: non_iso_rows=0
+expectation[hr_leave_no_stale_10d_annual] OK (halt) :: violations=0
+expectation[no_junk_text] OK (halt) :: junk_chunks=0
+expectation[access_control_sop_present] OK (halt) :: access_control_sop_count=6
+WARN: expectation failed but --skip-validate → tiếp tục embed (chỉ dùng cho demo Sprint 3).
+embed_prune_removed=3
+embed_upsert count=46 collection=day10_kb
+manifest_written=artifacts\manifests\manifest_inject-bad.json
+freshness_check=WARN {"reason": "no_timestamp_in_manifest", "manifest": {"run_id": "inject-bad", "run_timestamp": "2026-06-10T07:34:24.344477+00:00", "raw_path": "data\\raw\\policy_export_dirty.csv", "raw_records": 247, "cleaned_records": 46, "quarantine_records": 201, "latest_exported_at": "2026/04/07T00:00:00", "no_refund_fix": true, "skipped_validate": true, "cleaned_csv": "artifacts\\cleaned\\cleaned_inject-bad.csv", "chroma_path": "./chroma_db", "chroma_collection": "day10_kb"}}
+PIPELINE_OK
